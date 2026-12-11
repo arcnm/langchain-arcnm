@@ -76,8 +76,10 @@ it; set `handle_tool_error=False` to have it raised instead.
 | `list_environments` | Lists the costing environments (machines, rates, materials) a calculation can price with. | No |
 | `check_quota` | How many calculations are left in this period. | No |
 
-The names match the [ARCNM MCP server](https://github.com/arcnm/arcnm-mcp), so
-an agent sees the same verbs on either surface.
+The names match the [ARCNM MCP server](https://github.com/arcnm/arcnm-mcp),
+with one exception: the MCP server calls the cost sheet `get_cost_breakdown`.
+It also lists `list_parts` and `list_part_revisions` only in its optional
+`parts` toolset, not by default.
 
 `upload_and_quote`, `quote_part` and `get_calculation` with `wait=true` wait up
 to `wait_timeout` seconds (default 120) for the result. A calculation still
